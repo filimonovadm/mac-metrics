@@ -1,0 +1,39 @@
+// Пример для Grafana Alloy: метрики macOS + температура и топ программ.
+// Замените ТРИ значения: directory, url и username.
+// Токен храните в отдельном файле (chmod 600), не в этом конфиге.
+
+prometheus.exporter.unix "mac" {
+	textfile {
+		directory = "/Users/ИМЯ/Projects/mac-metrics/out"
+	}
+}
+
+discovery.relabel "mac" {
+	targets = prometheus.exporter.unix.mac.targets
+
+	rule {
+		target_label = "instance"
+		replacement  = constants.hostname
+	}
+
+	rule {
+		target_label = "job"
+		replacement  = "integrations/macos-node"
+	}
+}
+
+prometheus.scrape "mac" {
+	targets    = discovery.relabel.mac.output
+	forward_to = [prometheus.remote_write.grafana_cloud.receiver]
+}
+
+prometheus.remote_write "grafana_cloud" {
+	endpoint {
+		url = "https://prometheus-ВАШ-РЕГИОН.grafana.net/api/prom/push"
+
+		basic_auth {
+			username      = "ВАШ_ID"
+			password_file = "/opt/homebrew/etc/alloy/grafana-cloud.token"
+		}
+	}
+}

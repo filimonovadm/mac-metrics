@@ -1,0 +1,5 @@
+# Собирается при установке
+/read-temperature-sensors
+# Текущие показания этого Mac
+/out/
+.DS_Store
