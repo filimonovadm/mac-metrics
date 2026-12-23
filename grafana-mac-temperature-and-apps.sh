@@ -1,6 +1,6 @@
 #!/bin/sh
-# Раз в минуту пишет температуры и топ программ для Alloy (textfile collector).
-# Запускается из ~/Library/LaunchAgents/com.user.grafana-mac-temperature-and-apps.plist
+# Writes temperatures and top apps for the Alloy textfile collector, once a minute.
+# Started by ~/Library/LaunchAgents/com.user.grafana-mac-temperature-and-apps.plist
 export LC_ALL=C
 cd "$(dirname "$0")" || exit 1
 T=out/.mac.tmp
@@ -16,7 +16,7 @@ T=out/.mac.tmp
       if (d) printf "mac_temperature_celsius{sensor=\"ssd\"} %.1f\n", d
       if (b) printf "mac_temperature_celsius{sensor=\"battery\"} %.1f\n", b
     }'
-  # Только имя программы, без пути и аргументов; помощники сложены со своей программой.
+  # App name only, no paths or arguments; helpers are summed into their app.
   ps -Axo pcpu=,rss=,comm= | awk '
     { c = $1; r = $2; $1 = ""; $2 = ""; sub(/^ +/, ""); p = $0
       if (match(p, /[^\/]+\.app\//)) p = substr(p, RSTART, RLENGTH - 5); else sub(/^.*\//, "", p)

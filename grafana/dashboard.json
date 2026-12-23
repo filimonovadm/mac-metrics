@@ -32,7 +32,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Свободно на диске"
+              "options": "Disk free"
             },
             "properties": [
               {
@@ -70,7 +70,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Процессор"
+              "options": "CPU"
             },
             "properties": [
               {
@@ -108,7 +108,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Память занята"
+              "options": "Memory used"
             },
             "properties": [
               {
@@ -165,12 +165,12 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Без перезагрузки"
+              "options": "Uptime"
             },
             "properties": [
               {
                 "id": "unit",
-                "value": "suffix: дн."
+                "value": "suffix: d"
               },
               {
                 "id": "color",
@@ -217,7 +217,7 @@
           },
           "expr": "max(node_filesystem_avail_bytes{job=\"integrations/macos-node\",mountpoint=\"/System/Volumes/Data\"})",
           "instant": true,
-          "legendFormat": "Свободно на диске",
+          "legendFormat": "Disk free",
           "range": false,
           "refId": "A"
         },
@@ -228,7 +228,7 @@
           },
           "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{job=\"integrations/macos-node\",mode=\"idle\"}[$__rate_interval])))",
           "instant": true,
-          "legendFormat": "Процессор",
+          "legendFormat": "CPU",
           "range": false,
           "refId": "B"
         },
@@ -239,7 +239,7 @@
           },
           "expr": "100 * (max(node_memory_internal_bytes{job=\"integrations/macos-node\"}) - max(node_memory_purgeable_bytes{job=\"integrations/macos-node\"}) + max(node_memory_wired_bytes{job=\"integrations/macos-node\"}) + max(node_memory_compressed_bytes{job=\"integrations/macos-node\"})) / max(node_memory_total_bytes{job=\"integrations/macos-node\"})",
           "instant": true,
-          "legendFormat": "Память занята",
+          "legendFormat": "Memory used",
           "range": false,
           "refId": "C"
         },
@@ -261,7 +261,7 @@
           },
           "expr": "floor((time() - max(node_boot_time_seconds{job=\"integrations/macos-node\"})) / 86400)",
           "instant": true,
-          "legendFormat": "Без перезагрузки",
+          "legendFormat": "Uptime",
           "range": false,
           "refId": "E"
         }
@@ -275,7 +275,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Слои сложены друг на друга. Серый снизу: система macOS (54 ГБ) и swap, удалить нельзя. Оранжевый над ним: ваши файлы и программы. Красный пунктир: весь диск, 494 ГБ. Промежуток между оранжевым и пунктиром: сколько ещё можно записать. Размер системы измерен 22.12.2026 и задан числом, после крупного обновления macOS его нужно измерить заново. Несколько закрытых папок macOS измерить нельзя, они входят в занятое.",
+      "description": "Grey: macOS and swap (system size is a constant, adjust for your Mac). Orange: your files and apps. Dashed: disk size.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -297,7 +297,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Система"
+              "options": "System"
             },
             "properties": [
               {
@@ -323,7 +323,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Занято"
+              "options": "Used"
             },
             "properties": [
               {
@@ -349,7 +349,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Предел"
+              "options": "Limit"
             },
             "properties": [
               {
@@ -405,7 +405,7 @@
           "expr": "53942980608 + max(node_memory_swap_total_bytes{job=\"integrations/macos-node\"})",
           "format": "time_series",
           "instant": false,
-          "legendFormat": "Система",
+          "legendFormat": "System",
           "range": true,
           "refId": "A"
         },
@@ -417,7 +417,7 @@
           "expr": "max(node_filesystem_size_bytes{job=\"integrations/macos-node\",mountpoint=\"/System/Volumes/Data\"}) - max(node_filesystem_avail_bytes{job=\"integrations/macos-node\",mountpoint=\"/System/Volumes/Data\"}) - 53942980608 - max(node_memory_swap_total_bytes{job=\"integrations/macos-node\"})",
           "format": "time_series",
           "instant": false,
-          "legendFormat": "Занято",
+          "legendFormat": "Used",
           "range": true,
           "refId": "C"
         },
@@ -429,12 +429,12 @@
           "expr": "max(node_filesystem_size_bytes{job=\"integrations/macos-node\",mountpoint=\"/System/Volumes/Data\"})",
           "format": "time_series",
           "instant": false,
-          "legendFormat": "Предел",
+          "legendFormat": "Limit",
           "range": true,
           "refId": "L"
         }
       ],
-      "title": "Занято на диске",
+      "title": "Disk usage",
       "type": "timeseries"
     },
     {
@@ -442,7 +442,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Жирная белая линия: средняя загрузка всех 10 ядер. Тонкие: каждое ядро отдельно (нумерация с 0, как в системе).",
+      "description": "White line: average of all cores. Thin lines: individual cores.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -463,7 +463,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Все ядра"
+              "options": "All cores"
             },
             "properties": [
               {
@@ -512,7 +512,7 @@
           },
           "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{job=\"integrations/macos-node\",mode=\"idle\"}[$__rate_interval])))",
           "instant": false,
-          "legendFormat": "Все ядра",
+          "legendFormat": "All cores",
           "range": true,
           "refId": "A"
         },
@@ -523,12 +523,12 @@
           },
           "expr": "100 * (1 - avg by (cpu) (rate(node_cpu_seconds_total{job=\"integrations/macos-node\",mode=\"idle\"}[$__rate_interval])))",
           "instant": false,
-          "legendFormat": "Ядро {{cpu}}",
+          "legendFormat": "Core {{cpu}}",
           "range": true,
           "refId": "B"
         }
       ],
-      "title": "Процессор: белая линия общая, тонкие по ядрам",
+      "title": "CPU history",
       "type": "timeseries"
     },
     {
@@ -552,7 +552,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Занято"
+              "options": "Used"
             },
             "properties": [
               {
@@ -567,7 +567,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Всего"
+              "options": "Total"
             },
             "properties": [
               {
@@ -622,7 +622,7 @@
           },
           "expr": "max(node_memory_internal_bytes{job=\"integrations/macos-node\"}) - max(node_memory_purgeable_bytes{job=\"integrations/macos-node\"}) + max(node_memory_wired_bytes{job=\"integrations/macos-node\"}) + max(node_memory_compressed_bytes{job=\"integrations/macos-node\"})",
           "instant": false,
-          "legendFormat": "Занято",
+          "legendFormat": "Used",
           "range": true,
           "refId": "A"
         },
@@ -633,7 +633,7 @@
           },
           "expr": "max(node_memory_total_bytes{job=\"integrations/macos-node\"})",
           "instant": false,
-          "legendFormat": "Всего",
+          "legendFormat": "Total",
           "range": true,
           "refId": "B"
         },
@@ -649,7 +649,7 @@
           "refId": "C"
         }
       ],
-      "title": "Память и swap",
+      "title": "Memory and swap",
       "type": "timeseries"
     },
     {
@@ -657,11 +657,11 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Сколько задач одновременно работает или ждёт процессор (load average). У мака 10 ядер: до 10 задач нормально, если долго выше 10, задачи ждут в очереди и мак может тормозить.",
+      "description": "Load average. Staying above the core count means tasks are waiting for the CPU.",
       "fieldConfig": {
         "defaults": {
           "custom": {
-            "axisLabel": "Задач",
+            "axisLabel": "Tasks",
             "axisSoftMax": 16,
             "fillOpacity": 10,
             "lineWidth": 2,
@@ -676,7 +676,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Сейчас (за 1 мин)"
+              "options": "1 min avg"
             },
             "properties": [
               {
@@ -691,7 +691,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "В среднем за 15 мин"
+              "options": "15 min avg"
             },
             "properties": [
               {
@@ -706,7 +706,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Предел: число ядер"
+              "options": "Limit: core count"
             },
             "properties": [
               {
@@ -760,7 +760,7 @@
           },
           "expr": "max(node_load1{job=\"integrations/macos-node\"})",
           "instant": false,
-          "legendFormat": "Сейчас (за 1 мин)",
+          "legendFormat": "1 min avg",
           "range": true,
           "refId": "A"
         },
@@ -771,7 +771,7 @@
           },
           "expr": "max(node_load15{job=\"integrations/macos-node\"})",
           "instant": false,
-          "legendFormat": "В среднем за 15 мин",
+          "legendFormat": "15 min avg",
           "range": true,
           "refId": "B"
         },
@@ -782,12 +782,12 @@
           },
           "expr": "count(count by (cpu) (node_cpu_seconds_total{job=\"integrations/macos-node\"}))",
           "instant": false,
-          "legendFormat": "Предел: число ядер",
+          "legendFormat": "Limit: core count",
           "range": true,
           "refId": "C"
         }
       ],
-      "title": "Очередь к процессору",
+      "title": "CPU load",
       "type": "timeseries"
     },
     {
@@ -811,7 +811,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Загрузка"
+              "options": "Download"
             },
             "properties": [
               {
@@ -826,7 +826,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Отдача"
+              "options": "Upload"
             },
             "properties": [
               {
@@ -868,7 +868,7 @@
           },
           "expr": "sum(rate(node_network_receive_bytes_total{job=\"integrations/macos-node\",device=~\"en[0-9]+\"}[$__rate_interval]))",
           "instant": false,
-          "legendFormat": "Загрузка",
+          "legendFormat": "Download",
           "range": true,
           "refId": "A"
         },
@@ -879,12 +879,12 @@
           },
           "expr": "sum(rate(node_network_transmit_bytes_total{job=\"integrations/macos-node\",device=~\"en[0-9]+\"}[$__rate_interval]))",
           "instant": false,
-          "legendFormat": "Отдача",
+          "legendFormat": "Upload",
           "range": true,
           "refId": "B"
         }
       ],
-      "title": "Сеть",
+      "title": "Network",
       "type": "timeseries"
     },
     {
@@ -908,7 +908,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Чтение"
+              "options": "Read"
             },
             "properties": [
               {
@@ -923,7 +923,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Запись"
+              "options": "Write"
             },
             "properties": [
               {
@@ -965,7 +965,7 @@
           },
           "expr": "sum(rate(node_disk_read_bytes_total{job=\"integrations/macos-node\"}[$__rate_interval]))",
           "instant": false,
-          "legendFormat": "Чтение",
+          "legendFormat": "Read",
           "range": true,
           "refId": "A"
         },
@@ -976,12 +976,12 @@
           },
           "expr": "sum(rate(node_disk_written_bytes_total{job=\"integrations/macos-node\"}[$__rate_interval]))",
           "instant": false,
-          "legendFormat": "Запись",
+          "legendFormat": "Write",
           "range": true,
           "refId": "B"
         }
       ],
-      "title": "Чтение и запись на диск",
+      "title": "Disk I/O",
       "type": "timeseries"
     },
     {
@@ -989,7 +989,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Э — экономные ядра (0–5), Б — быстрые ядра (6–9). Зелёный до 70%, оранжевый от 70%, красный от 90%.",
+      "description": "E: efficiency cores (0-5), P: performance cores (6-9).",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1055,14 +1055,14 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "label_replace(label_replace(100 * (1 - avg by (cpu) (rate(node_cpu_seconds_total{job=\"integrations/macos-node\",mode=\"idle\"}[$__rate_interval]))), \"core\", \"Э$1\", \"cpu\", \"([0-5])\"), \"core\", \"Б$1\", \"cpu\", \"([6-9])\")",
+          "expr": "label_replace(label_replace(100 * (1 - avg by (cpu) (rate(node_cpu_seconds_total{job=\"integrations/macos-node\",mode=\"idle\"}[$__rate_interval]))), \"core\", \"E$1\", \"cpu\", \"([0-5])\"), \"core\", \"P$1\", \"cpu\", \"([6-9])\")",
           "instant": true,
           "legendFormat": "{{core}}",
           "range": false,
           "refId": "A"
         }
       ],
-      "title": "Загрузка ядер сейчас",
+      "title": "CPU cores now",
       "type": "bargauge"
     },
     {
@@ -1070,7 +1070,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Экономные и быстрые — средняя загрузка этих ядер. Программы и система — на что уходит время процессора. Пик — максимум общей загрузки за последний час. Температура — самая горячая точка чипа.",
+      "description": "Average load by core type, user/system time, peak load over the last hour and the hottest chip sensor.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1102,7 +1102,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Температура"
+              "options": "Temperature"
             },
             "properties": [
               {
@@ -1171,7 +1171,7 @@
           },
           "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{job=\"integrations/macos-node\",mode=\"idle\",cpu=~\"[0-5]\"}[$__rate_interval])))",
           "instant": true,
-          "legendFormat": "Экономные",
+          "legendFormat": "Efficiency",
           "range": false,
           "refId": "A"
         },
@@ -1182,7 +1182,7 @@
           },
           "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{job=\"integrations/macos-node\",mode=\"idle\",cpu=~\"[6-9]\"}[$__rate_interval])))",
           "instant": true,
-          "legendFormat": "Быстрые",
+          "legendFormat": "Performance",
           "range": false,
           "refId": "B"
         },
@@ -1193,7 +1193,7 @@
           },
           "expr": "100 * sum(rate(node_cpu_seconds_total{job=\"integrations/macos-node\",mode=~\"user|nice\"}[$__rate_interval])) / count(count by (cpu) (node_cpu_seconds_total{job=\"integrations/macos-node\"}))",
           "instant": true,
-          "legendFormat": "Программы",
+          "legendFormat": "User",
           "range": false,
           "refId": "C"
         },
@@ -1204,7 +1204,7 @@
           },
           "expr": "100 * sum(rate(node_cpu_seconds_total{job=\"integrations/macos-node\",mode=~\"system\"}[$__rate_interval])) / count(count by (cpu) (node_cpu_seconds_total{job=\"integrations/macos-node\"}))",
           "instant": true,
-          "legendFormat": "Система",
+          "legendFormat": "System",
           "range": false,
           "refId": "D"
         },
@@ -1215,7 +1215,7 @@
           },
           "expr": "max_over_time((100 * (1 - avg(rate(node_cpu_seconds_total{job=\"integrations/macos-node\",mode=\"idle\"}[2m]))))[1h:1m])",
           "instant": true,
-          "legendFormat": "Пик за час",
+          "legendFormat": "1h peak",
           "range": false,
           "refId": "E"
         },
@@ -1226,7 +1226,7 @@
           },
           "expr": "max(mac_temperature_celsius{job=\"integrations/macos-node\",sensor=\"chip_max\"})",
           "instant": true,
-          "legendFormat": "Температура",
+          "legendFormat": "Temperature",
           "range": false,
           "refId": "F"
         }
@@ -1240,7 +1240,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Датчики Apple Silicon. По отдельным ядрам температура недоступна.",
+      "description": "Apple Silicon sensors. Per-core temperature is not available.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1260,7 +1260,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Чип, самая горячая точка"
+              "options": "Chip max"
             },
             "properties": [
               {
@@ -1275,7 +1275,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Чип, в среднем"
+              "options": "Chip avg"
             },
             "properties": [
               {
@@ -1305,7 +1305,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Батарея"
+              "options": "Battery"
             },
             "properties": [
               {
@@ -1348,7 +1348,7 @@
           },
           "expr": "max(mac_temperature_celsius{job=\"integrations/macos-node\",sensor=\"chip_max\"})",
           "instant": false,
-          "legendFormat": "Чип, самая горячая точка",
+          "legendFormat": "Chip max",
           "range": true,
           "refId": "A"
         },
@@ -1359,7 +1359,7 @@
           },
           "expr": "max(mac_temperature_celsius{job=\"integrations/macos-node\",sensor=\"chip_avg\"})",
           "instant": false,
-          "legendFormat": "Чип, в среднем",
+          "legendFormat": "Chip avg",
           "range": true,
           "refId": "B"
         },
@@ -1381,12 +1381,12 @@
           },
           "expr": "max(mac_temperature_celsius{job=\"integrations/macos-node\",sensor=\"battery\"})",
           "instant": false,
-          "legendFormat": "Батарея",
+          "legendFormat": "Battery",
           "range": true,
           "refId": "D"
         }
       ],
-      "title": "Температура",
+      "title": "Temperature",
       "type": "timeseries"
     },
     {
@@ -1394,7 +1394,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Доля всего процессора: 100% — заняты все 10 ядер. Обновляется раз в минуту.",
+      "description": "Share of the whole CPU: 100% means all 10 cores are busy. Updated once a minute.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1454,7 +1454,7 @@
           "refId": "A"
         }
       ],
-      "title": "Что грузит процессор",
+      "title": "Top apps: CPU",
       "type": "bargauge"
     },
     {
@@ -1462,7 +1462,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Программа вместе со всеми помощниками. Общая память может посчитаться несколько раз.",
+      "description": "App including its helpers. Shared memory may be counted more than once.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1522,7 +1522,7 @@
           "refId": "A"
         }
       ],
-      "title": "Что занимает память",
+      "title": "Top apps: memory",
       "type": "bargauge"
     }
   ],
@@ -1536,6 +1536,6 @@
     "to": "now"
   },
   "timezone": "browser",
-  "title": "Мой Mac",
+  "title": "My Mac",
   "uid": "mac-metrics"
 }
