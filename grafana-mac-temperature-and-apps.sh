@@ -3,9 +3,17 @@
 # Started by ~/Library/LaunchAgents/com.user.grafana-mac-temperature-and-apps.plist
 export LC_ALL=C
 cd "$(dirname "$0")" || exit 1
+mkdir -p out || exit 1
 T=out/.mac.tmp
+# Read sensors first: a pipeline would hide the reader's exit status.
+rc=0
+temps=$(./read-temperature-sensors) || {
+  echo "read-temperature-sensors failed with status $?" >&2
+  temps=
+  rc=1
+}
 {
-  ./read-temperature-sensors | awk -F'\t' '
+  printf '%s\n' "$temps" | awk -F'\t' '
     $2 < 1 || $2 > 130 { next }
     $1 ~ /tdie/ { n++; s += $2; if ($2 > m) m = $2 }
     $1 ~ /^NAND/ { if ($2 > d) d = $2 }
@@ -27,4 +35,5 @@ T=out/.mac.tmp
     END { top(cpu, 10); top(mem, 10)
       print "# TYPE mac_process_cpu_percent gauge"; for (x in keep) printf "mac_process_cpu_percent{program=\"%s\"} %.1f\n", x, cpu[x]
       print "# TYPE mac_process_memory_bytes gauge"; for (x in keep) printf "mac_process_memory_bytes{program=\"%s\"} %.0f\n", x, mem[x] }'
-} > "$T" && mv "$T" out/mac.prom
+} > "$T" && mv "$T" out/mac.prom && exit "$rc"
+exit 1
