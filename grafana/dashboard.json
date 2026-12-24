@@ -1447,7 +1447,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "topk(7, max by (program) (mac_process_cpu_percent{job=\"integrations/macos-node\"})) / 10",
+          "expr": "topk(7, max by (program) (mac_process_cpu_percent{job=\"integrations/macos-node\"})) / scalar(count(count by (cpu) (node_cpu_seconds_total{job=\"integrations/macos-node\"})))",
           "instant": true,
           "legendFormat": "{{program}}",
           "range": false,
