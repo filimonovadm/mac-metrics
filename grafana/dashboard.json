@@ -275,7 +275,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Grey: macOS and swap (system size is a constant, adjust for your Mac). Orange: your files and apps. Dashed: disk size.",
+      "description": "Grey: macOS and swap (system size is set by the system_bytes variable, adjust for your Mac). Orange: your files and apps. Dashed: disk size.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -402,7 +402,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "53942980608 + max(node_memory_swap_total_bytes{job=\"integrations/macos-node\"})",
+          "expr": "$system_bytes + max(node_memory_swap_total_bytes{job=\"integrations/macos-node\"})",
           "format": "time_series",
           "instant": false,
           "legendFormat": "System",
@@ -414,7 +414,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "max(node_filesystem_size_bytes{job=\"integrations/macos-node\",mountpoint=\"/System/Volumes/Data\"}) - max(node_filesystem_avail_bytes{job=\"integrations/macos-node\",mountpoint=\"/System/Volumes/Data\"}) - 53942980608 - max(node_memory_swap_total_bytes{job=\"integrations/macos-node\"})",
+          "expr": "max(node_filesystem_size_bytes{job=\"integrations/macos-node\",mountpoint=\"/System/Volumes/Data\"}) - max(node_filesystem_avail_bytes{job=\"integrations/macos-node\",mountpoint=\"/System/Volumes/Data\"}) - $system_bytes - max(node_memory_swap_total_bytes{job=\"integrations/macos-node\"})",
           "format": "time_series",
           "instant": false,
           "legendFormat": "Used",
@@ -1531,6 +1531,27 @@
   "tags": [
     "macos"
   ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "text": "53942980608",
+          "value": "53942980608"
+        },
+        "label": "macOS system size (bytes)",
+        "name": "system_bytes",
+        "options": [
+          {
+            "selected": true,
+            "text": "53942980608",
+            "value": "53942980608"
+          }
+        ],
+        "query": "53942980608",
+        "type": "textbox"
+      }
+    ]
+  },
   "time": {
     "from": "now-1h",
     "to": "now"

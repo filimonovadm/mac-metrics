@@ -19,6 +19,8 @@ cd mac-metrics
 
 The dashboard is tuned for a 10-core M4. App names are sent to your Grafana.
 
+Adjust the `system_bytes` variable at the top of the dashboard to the size of the macOS system volumes on your Mac.
+
 Uninstall: `./uninstall.sh`
 
 [MIT](LICENSE)
